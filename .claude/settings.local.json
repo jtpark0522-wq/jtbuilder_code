@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-expo-app@latest NocoDB-Mobile --template blank-typescript)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(Get-ChildItem -Recurse \"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\" | Where-Object { !$_.PSIsContainer } | Select-Object -ExpandProperty FullName | ForEach-Object { $_.Replace\\(\"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\\\\\", \"\"\\) })",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); node --version; npm --version)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://nodejs.org/dist/v22.13.1/node-v22.13.1-x64.msi\" -OutFile \"$env:TEMP\\\\node-installer.msi\" -UseBasicParsing; Write-Host \"Download complete\")",
+      "PowerShell(Start-Sleep -Seconds 8; try { $r = Invoke-WebRequest -Uri \"http://localhost:8081\" -UseBasicParsing -TimeoutSec 5; \"HTTP $\\($r.StatusCode\\)\" } catch { $_.Exception.Message })",
+      "PowerShell($nodePath = \"C:\\\\nodejs\\\\node-v22.13.1-win-x64\"; $env:PATH = \"$nodePath;$env:PATH\"; Set-Location \"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\"; $logFile = \"$env:TEMP\\\\expo-web.log\"; Start-Job -ScriptBlock { param\\($np, $wd, $lf\\); $env:PATH = \"$np;$env:PATH\"; Set-Location $wd; & \"$np\\\\npx.cmd\" expo start --web --port 8081 2>&1 | Out-File $lf } -ArgumentList $nodePath, \"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\", $logFile | Out-Null; Write-Host \"Job started\")",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "mcp__Claude_in_Chrome__tabs_context_mcp"
+    ]
+  }
+}
