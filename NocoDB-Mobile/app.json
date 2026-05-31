@@ -6,19 +6,39 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "assetBundlePatterns": ["**/*"],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2D7FF9"
+    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nocodb.mobile"
+      "bundleIdentifier": "com.nocodb.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "카메라로 레코드에 사진을 첨부합니다.",
+        "NSPhotoLibraryUsageDescription": "사진 라이브러리에서 첨부파일을 가져옵니다.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#1A1A2E"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2D7FF9"
       },
-      "package": "com.nocodb.mobile"
+      "package": "com.nocodb.mobile",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
-      "bundler": "webpack",
-      "output": "single"
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       [
@@ -27,7 +47,16 @@
           "enableFTS": true,
           "useSQLCipher": false
         }
-      ]
-    ]
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
+    }
   }
 }

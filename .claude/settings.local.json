@@ -10,7 +10,18 @@
       "PowerShell(Start-Sleep -Seconds 8; try { $r = Invoke-WebRequest -Uri \"http://localhost:8081\" -UseBasicParsing -TimeoutSec 5; \"HTTP $\\($r.StatusCode\\)\" } catch { $_.Exception.Message })",
       "PowerShell($nodePath = \"C:\\\\nodejs\\\\node-v22.13.1-win-x64\"; $env:PATH = \"$nodePath;$env:PATH\"; Set-Location \"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\"; $logFile = \"$env:TEMP\\\\expo-web.log\"; Start-Job -ScriptBlock { param\\($np, $wd, $lf\\); $env:PATH = \"$np;$env:PATH\"; Set-Location $wd; & \"$np\\\\npx.cmd\" expo start --web --port 8081 2>&1 | Out-File $lf } -ArgumentList $nodePath, \"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\", $logFile | Out-Null; Write-Host \"Job started\")",
       "mcp__Claude_in_Chrome__list_connected_browsers",
-      "mcp__Claude_in_Chrome__tabs_context_mcp"
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:www.airtable.com)",
+      "WebFetch(domain:misterkhan.com)",
+      "WebFetch(domain:nocodb.com)",
+      "Bash(pkill -f \"expo\")",
+      "Bash(pkill -f \"node.*metro\")",
+      "Bash(cat /tmp/expo_out.txt)",
+      "Bash(curl -s http://localhost:8083/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --connect-timeout 1 http://localhost:8090/)",
+      "Bash(cmd.exe /c \"start chrome --new-window \\\\\"C:\\\\Users\\\\jtpark\\\\REI Pilot\\\\NocoDB-Mobile\\\\expo-go.html\\\\\"\")"
     ]
   }
 }

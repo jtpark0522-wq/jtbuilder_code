@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import type { Base, Table, Field, View, Filter, Sort } from '../types';
+import type { Base, Table, Field, View, Filter, Sort, AppRecord } from '../types';
 import {
   isWeb, webBases, webTables, webFields, webRecords, webViews,
   StoredBase, StoredTable, StoredField, StoredRecord, StoredView,
@@ -124,8 +124,6 @@ export async function deleteField(id: string): Promise<void> {
 }
 
 // ─── Records ────────────────────────────────────────────────────────────────
-
-export interface AppRecord { id: string; tableId: string; data: Record<string, unknown>; createdAt: string; updatedAt: string; }
 
 export async function getRecords(tableId: string): Promise<AppRecord[]> {
   if (IS_WEB) return webRecords.getAll(tableId).map(mapRecord);

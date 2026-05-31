@@ -1,0 +1,12 @@
+name: PR Preview Build
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-preview:
+    type: build
+    params:
+      platform: all
+      profile: preview

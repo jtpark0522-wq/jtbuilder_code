@@ -1,30 +1,79 @@
+// ── Field Types ──────────────────────────────────────────────────────────────
+
 export type FieldType =
   | 'text'
+  | 'long_text'
   | 'number'
+  | 'decimal'
+  | 'currency'
+  | 'percent'
+  | 'rating'
   | 'date'
   | 'datetime'
+  | 'time'
+  | 'duration'
   | 'checkbox'
   | 'select'
   | 'multi_select'
   | 'url'
   | 'email'
   | 'phone'
-  | 'currency'
-  | 'percent'
-  | 'rating'
-  | 'long_text'
   | 'attachment'
+  | 'formula'
   | 'lookup'
   | 'rollup'
-  | 'link';
+  | 'link'
+  | 'barcode'
+  | 'geo'
+  | 'created_time'
+  | 'last_modified_time'
+  | 'created_by'
+  | 'auto_number';
 
-export type ViewType = 'grid' | 'kanban' | 'gallery' | 'form';
+// ── View Types ───────────────────────────────────────────────────────────────
+
+export type ViewType = 'grid' | 'kanban' | 'gallery' | 'form' | 'calendar' | 'timeline' | 'list';
+
+// ── Automation ───────────────────────────────────────────────────────────────
+
+export type TriggerType = 'record_created' | 'record_updated' | 'record_deleted' | 'scheduled' | 'button';
+export type ActionType = 'send_notification' | 'update_record' | 'create_record' | 'webhook' | 'script';
+
+export interface AutomationTrigger {
+  type: TriggerType;
+  tableId?: string;
+  fieldId?: string;
+  schedule?: string; // cron expression
+}
+
+export interface AutomationAction {
+  id: string;
+  type: ActionType;
+  config: Record<string, unknown>;
+}
+
+export interface Automation {
+  id: string;
+  baseId: string;
+  name: string;
+  enabled: boolean;
+  trigger: AutomationTrigger;
+  actions: AutomationAction[];
+  runCount: number;
+  lastRunAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ── Select Options ────────────────────────────────────────────────────────────
 
 export interface SelectOption {
   id: string;
   label: string;
   color: string;
 }
+
+// ── Field Meta ────────────────────────────────────────────────────────────────
 
 export interface FieldMeta {
   options?: SelectOption[];
@@ -35,7 +84,15 @@ export interface FieldMeta {
   currencySymbol?: string;
   maxRating?: number;
   dateFormat?: string;
+  timeFormat?: string;
+  formulaExpression?: string;
+  barcodeFormat?: 'QR' | 'CODE128' | 'EAN13';
+  allowMultipleFiles?: boolean;
+  precision?: number;
+  negative?: boolean;
 }
+
+// ── Field ─────────────────────────────────────────────────────────────────────
 
 export interface Field {
   id: string;
@@ -49,15 +106,22 @@ export interface Field {
   meta: FieldMeta;
   isPrimary: boolean;
   width?: number;
+  description?: string;
+  hidden?: boolean;
 }
 
-export interface Record {
+// ── Record ────────────────────────────────────────────────────────────────────
+
+export interface AppRecord {
   id: string;
   tableId: string;
   data: Record<string, unknown>;
   createdAt: string;
   updatedAt: string;
+  rowColor?: string;
 }
+
+// ── Table ─────────────────────────────────────────────────────────────────────
 
 export interface Table {
   id: string;
@@ -69,6 +133,8 @@ export interface Table {
   color?: string;
 }
 
+// ── Base ──────────────────────────────────────────────────────────────────────
+
 export interface Base {
   id: string;
   name: string;
@@ -78,6 +144,8 @@ export interface Base {
   createdAt: string;
   updatedAt: string;
 }
+
+// ── View ──────────────────────────────────────────────────────────────────────
 
 export interface View {
   id: string;
@@ -92,11 +160,22 @@ export interface View {
 export interface ViewMeta {
   groupByFieldId?: string;
   coverFieldId?: string;
+  dateFieldId?: string;      // for calendar / timeline
+  endDateFieldId?: string;   // for timeline
   hiddenFields?: string[];
+  fieldOrder?: string[];
+  fieldWidths?: Record<string, number>;
   filters?: Filter[];
   sorts?: Sort[];
+  groups?: Group[];
   rowHeight?: 'short' | 'medium' | 'tall' | 'extra_tall';
+  rowColors?: RowColorRule[];
+  galleryColumns?: 2 | 3;
+  calendarMode?: 'month' | 'week' | 'day';
+  timelineUnit?: 'day' | 'week' | 'month';
 }
+
+// ── Filter ────────────────────────────────────────────────────────────────────
 
 export interface Filter {
   id: string;
@@ -120,13 +199,39 @@ export type FilterOperator =
   | 'is_empty'
   | 'is_not_empty'
   | 'is_any_of'
-  | 'is_none_of';
+  | 'is_none_of'
+  | 'is_before'
+  | 'is_after'
+  | 'is_on_or_before'
+  | 'is_on_or_after'
+  | 'is_within';
+
+// ── Sort ──────────────────────────────────────────────────────────────────────
 
 export interface Sort {
   id: string;
   fieldId: string;
   direction: 'asc' | 'desc';
 }
+
+// ── Group ─────────────────────────────────────────────────────────────────────
+
+export interface Group {
+  id: string;
+  fieldId: string;
+  direction: 'asc' | 'desc';
+  collapsed?: boolean;
+}
+
+// ── Row Color Rule ────────────────────────────────────────────────────────────
+
+export interface RowColorRule {
+  id: string;
+  color: string;
+  filters: Filter[];
+}
+
+// ── Form Field ────────────────────────────────────────────────────────────────
 
 export interface FormField {
   fieldId: string;
@@ -135,4 +240,29 @@ export interface FormField {
   helpText?: string;
   order: number;
   visible: boolean;
+}
+
+// ── Attachment ────────────────────────────────────────────────────────────────
+
+export interface Attachment {
+  id: string;
+  name: string;
+  url: string;
+  mimeType: string;
+  size: number;
+  thumbnailUrl?: string;
+}
+
+// ── Notification ──────────────────────────────────────────────────────────────
+
+export type NotificationType = 'automation' | 'comment' | 'mention' | 'system';
+
+export interface AppNotification {
+  id: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  read: boolean;
+  createdAt: string;
+  data?: Record<string, unknown>;
 }
